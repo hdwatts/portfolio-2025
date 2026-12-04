@@ -115,35 +115,40 @@ export const Testimonials = () => {
 					index={0}
 				/>
 				<CarouselQuote
+					text='[Dean] came in and really put his foot down that we weren’t ready yet, it was a big push in the right direction and then he has been an absolutely ideal partner in all these rounds. I feel kinda silly taking any credit here, can’t say thank you enough.'
+					from="Product Manager"
+					index={1}
+				/>
+				<CarouselQuote
 					text='A strong sense of humility, which when paired with [his] incredible technical skills, is the winning combo that defines the "Dean" brand.'
 					from="Former engineering manager"
-					index={1}
+					index={2}
 				/>
 				<CarouselQuote
 					text="Dean excels in working on large projects, no matter the complexity he is on top of it and gets it done well."
 					from="Senior coworker"
-					index={2}
+					index={3}
 				/>
 				<CarouselQuote
 					text="Dean always makes time to help out with questions as they come up and lend a hand."
 					from="Senior engineer"
-					index={3}
+					index={4}
 				/>
 				<CarouselQuote
 					text="Hard to imagine anyone who's attitude is better, to be honest.
 				Positive, energetic, and consistent every day."
 					from="Engineering manager"
-					index={4}
+					index={5}
 				/>
 				<CarouselQuote
 					text="Really appreciate all the help [Dean] gave but more importantly am thankful for the laughs and for making the transition into my first real job pretty seamless."
 					from="Former coworker"
-					index={5}
+					index={6}
 				/>
 				<CarouselQuote
 					text={`[Dean has] set the baseline for what it means to be a good coworker. I have found myself thinking "What would Dean do?"`}
 					from="Former coworker"
-					index={6}
+					index={7}
 				/>
 			</CarouselContent>
 			<CarouselPrevious
