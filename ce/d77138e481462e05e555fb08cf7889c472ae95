@@ -1,0 +1,20 @@
+src/components/Testimonials.tsx
+  s_fd983cc1cf66c2::t_e6e9f8231d534e 77-78,80
+  s_fd983cc1cf66c2::t_4979bee06ca20e 79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ced77138e481462e05e555fb08cf7889c472ae95",
+  "prompts": {},
+  "sessions": {
+    "s_fd983cc1cf66c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98d19e32-88d0-4ad8-9edc-d478444c9aec",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Howard Dean Watts <howard@hdwatts.com>"
+    }
+  }
+}
