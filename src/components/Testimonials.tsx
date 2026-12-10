@@ -74,7 +74,10 @@ const CarouselQuote = ({
 						<div
 							className={cn(
 								"text-accent flex grow items-center font-sans",
-								"text-lg lg:text-base xl:text-lg",
+								// long quotes step down a size so they keep some air inside the card
+								text.length > 200
+									? "text-sm lg:text-xs xl:text-base"
+									: "text-lg lg:text-base xl:text-lg",
 							)}
 							style={{
 								textShadow: "1px 1px 1px rgba(0,0,0,0.4)",
