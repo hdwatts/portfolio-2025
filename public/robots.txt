@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
+Disallow: /chronies/
+
+# Link-preview bots may read /chronies/ for its title card. Everything past that is encrypted.
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Discordbot
+User-agent: WhatsApp
+User-agent: TelegramBot
+Allow: /
 
 Sitemap: https://hdwatts.com/sitemap-index.xml

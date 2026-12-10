@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<title>2026 Chronie Awards</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Chronie Awards">
+<meta property="og:url" content="https://hdwatts.com/chronies/2026/">
+<meta property="og:image" content="https://hdwatts.com/chronies/2026/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 Chronie Awards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 Chronie Awards">
+<meta name="twitter:image" content="https://hdwatts.com/chronies/2026/og.jpg">
+<style>
+@font-face { font-family: 'Unbounded'; font-weight: 900; src: url(fonts/unbounded-900.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; font-weight: 500; src: url(fonts/space-grotesk-500.woff2) format('woff2'); font-display: swap; }
+:root { --teal: #4a8792; --teal-bright: #3fb6c4; --gold: #ffd166; --ink: #0b0f14; --red: #ef5b4c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: grid; place-items: center; padding: 24px;
+  background: linear-gradient(160deg, #3b4446 0%, var(--ink) 70%); color: #fff;
+  font: 500 16px/1.4 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+body::before, body::after { content: ''; position: fixed; pointer-events: none; }
+body::before { right: 0; top: 0; width: 46vw; height: 60vh; background: var(--teal); opacity: .5; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+body::after { left: 0; bottom: 0; width: 28vw; height: 30vh; background: var(--teal); opacity: .35; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+main { position: relative; z-index: 1; width: min(420px, 100%); text-align: center; }
+.year { font: 900 clamp(22px, 5vw, 30px) 'Unbounded', sans-serif; color: var(--gold); letter-spacing: .04em; }
+h1 { margin: 6px 0 36px; font: 900 clamp(38px, 10vw, 60px)/.98 'Unbounded', sans-serif; letter-spacing: .01em; }
+form, .bar, button { width: 100%; }
+form { display: flex; gap: 8px; }
+input, button { font: inherit; border-radius: 10px; border: 0; height: 48px; }
+input { flex: 1; min-width: 0; padding: 0 16px; background: rgba(255,255,255,.08); color: #fff; outline: 2px solid rgba(255,255,255,.18); }
+input:focus { outline-color: var(--teal-bright); }
+input[aria-invalid=true] { outline-color: var(--red); }
+button { padding: 0 20px; background: var(--gold); color: var(--ink); font-weight: 700; cursor: pointer; white-space: nowrap; }
+form button { width: auto; }
+button:disabled { opacity: .6; cursor: wait; }
+.bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal-bright), var(--gold)); }
+.note { margin-top: 12px; min-height: 1.4em; color: #9fb3bf; font-size: 14px; font-variant-numeric: tabular-nums; }
+.note.err { color: var(--red); }
+.hint { margin-top: 28px; color: #6f828c; font-size: 13px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="year">2026</div>
+  <h1>CHRONIE<br>AWARDS</h1>
+  <form id="lock" hidden>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required autofocus>
+    <button>Unlock</button>
+  </form>
+  <div id="load" hidden><div class="bar"><i id="fill"></i></div></div>
+  <button id="play" hidden>Play</button>
+  <button id="retry" hidden>Retry</button>
+  <div id="note" class="note"></div>
+  <div class="hint">→ or click to advance</div>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const CACHE = `chronies:${new URL('./', location.href).pathname}`; // matches sw.js
+const SHOW = new URL('show/', location.href);
+const mb = (n) => Math.round(n / 1e6);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const view = (name) => { for (const id of ['lock', 'load', 'play', 'retry']) $(id).hidden = id !== name; };
+const note = (text, err = false) => { $('note').textContent = text; $('note').className = err ? 'note err' : 'note'; };
+const go = () => location.assign(SHOW.href + location.search);
+
+let pack, key, manifest;
+
+async function start() {
+  if (!('serviceWorker' in navigator) || !crypto.subtle || !('caches' in window)) {
+    return note('Open in Chrome, Safari or Firefox, outside private browsing.', true);
+  }
+  navigator.serviceWorker.register('sw.js');
+  pack = await (await fetch('pack.json', { cache: 'no-cache' })).json();
+  const have = await (await caches.open(CACHE)).match(new URL('.version', SHOW));
+  if (have && (await have.text()) === pack.version) { view('play'); return; }
+  view('lock');
+  note(`${mb(pack.bytes)} MB`);
+}
+
+async function unlock(password) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(pack.salt), iterations: pack.iterations }, base, 512);
+  const k = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+  // a wrong password fails the GCM tag check here
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(pack.manifest.iv) }, k, b64(pack.manifest.data));
+  key = k;
+  manifest = JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function download() {
+  view('load');
+  await caches.delete(CACHE);
+  const cache = await caches.open(CACHE);
+  navigator.storage?.persist?.();
+  const got = new Array(pack.packs.length).fill(0);
+  const progress = () => {
+    const n = got.reduce((a, b) => a + b, 0);
+    $('fill').style.width = `${(100 * n) / pack.bytes}%`;
+    note(`${mb(n)} / ${mb(pack.bytes)} MB`);
+  };
+  const byPack = pack.packs.map(() => []);
+  for (const f of manifest.files) byPack[f.pack].push(f);
+  const one = async (i) => {
+    const p = pack.packs[i];
+    const res = await fetch(p.name);
+    if (!res.ok) throw new Error(res.status);
+    const buf = new Uint8Array(p.bytes);
+    const reader = res.body.getReader();
+    for (let off = 0; ;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf.set(value, off); off += value.length; got[i] = off; progress();
+    }
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, buf);
+    await Promise.all(byPack[i].map((f) => cache.put(new URL(f.path, SHOW), new Response(plain.slice(f.offset, f.offset + f.size), {
+      headers: { 'Content-Type': f.type, 'Content-Length': String(f.size) },
+    }))));
+  };
+  const queue = pack.packs.map((_, i) => i);
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await one(queue.shift()); }));
+  await cache.put(new URL('.version', SHOW), new Response(pack.version));
+  await navigator.serviceWorker.ready;
+  go();
+}
+
+$('lock').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.disabled = true; $('pw').removeAttribute('aria-invalid');
+  try {
+    await unlock($('pw').value);
+  } catch {
+    btn.disabled = false; $('pw').setAttribute('aria-invalid', 'true'); $('pw').select();
+    return note('Wrong password', true);
+  }
+  run();
+});
+const run = () => download().catch(() => { view('retry'); note('Download failed', true); });
+$('retry').addEventListener('click', run);
+$('play').addEventListener('click', go);
+start().catch(() => note('Could not reach the show', true));
+</script>
+</body>
+</html>

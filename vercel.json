@@ -1,3 +1,17 @@
 {
-  "buildCommand": "astro build && node src/scripts/prune-unused-assets.mjs .vercel/output/static && pagefind --site .vercel/output/static"
+  "buildCommand": "astro build && node src/scripts/prune-unused-assets.mjs .vercel/output/static && pagefind --site .vercel/output/static",
+  "headers": [
+    {
+      "source": "/chronies/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" }]
+    },
+    {
+      "source": "/chronies/:year/(p-[0-9a-f]+\\.bin)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/chronies/:year/(sw\\.js|pack\\.json)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
 }
